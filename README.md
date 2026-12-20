@@ -32,7 +32,7 @@ $form->setTitle("Confirm")->addButton("Yes", label: "confirm");
 $player->sendForm($form);
 ```
 
-`CustomForm` maps responses to the labels supplied by `addToggle()`, `addSlider()`, `addStepSlider()`, `addDropdown()`, and `addInput()`. Invalid response types or indices throw a form validation exception. `FormAPI` still exposes its deprecated factory methods for older consumers.
+`CustomForm` maps valid responses to the labels supplied by `addToggle()`, `addSlider()`, `addStepSlider()`, `addDropdown()`, and `addInput()`. Invalid responses received through `handleResponse()` are rejected without calling the form callback. Direct calls to `processData()` still throw a form validation exception for invalid data. `FormAPI` still exposes its deprecated factory methods for older consumers.
 
 ## Build and development
 

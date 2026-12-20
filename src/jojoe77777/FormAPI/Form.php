@@ -6,6 +6,7 @@ namespace jojoe77777\FormAPI;
 
 use InvalidArgumentException;
 use pocketmine\form\Form as IForm;
+use pocketmine\form\FormValidationException;
 use pocketmine\player\Player;
 
 abstract class Form implements IForm{
@@ -41,7 +42,11 @@ abstract class Form implements IForm{
     }
 
     public function handleResponse(Player $player, mixed $data) : void {
-        $this->processData($data);
+        try {
+            $this->processData($data);
+        } catch(FormValidationException) {
+            return;
+        }
         $callable = $this->getCallable();
         if($callable !== null) {
             $callable($player, $data);
